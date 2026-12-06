@@ -3,17 +3,17 @@ export const COMERCIAL = {
   officialBadge: "MASSOPRO",
   priceEur: 9.9,
   priceFormatted: "9,90 €",
-  billingCycleLabel: "pro Monat",
-  billingTerms: "Monatlich abgerechnet · jederzeit kündbar · keine Mindestlaufzeit",
+  priceUsdFormatted: "10,90 USD",
+  billingCycleLabel: "einmalig",
+  billingTerms: "Einmalzahlung · Lebenslanger Zugriff · Keine laufenden Kosten",
   guaranteeDays: 7,
   /**
-   * Zentrale Checkout-URL (Cakto).
+   * Zentrale Checkout-URL (Cakto Produktion).
    * Nur der CTA innerhalb der Angebotskarte verlinkt auf diese externe URL.
-   * Wird nach Bestätigung des Cakto-Produkts auf den finalen Checkout-Link aktualisiert.
    */
   checkoutUrl:
     import.meta.env.VITE_CAKTO_CHECKOUT_URL ||
-    "#cakto-checkout-wird-verbunden",
+    "https://pay.cakto.com.br/jgumpce",
   appUrl:
     import.meta.env.VITE_APP_URL ||
     "https://massopro-alemao-aplicativo.vercel.app",

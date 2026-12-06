@@ -558,7 +558,7 @@ export function App() {
                   <p className="mt-1 font-display text-5xl font-extrabold tracking-tight text-emerald-action sm:text-6xl">
                     {COMERCIAL.priceFormatted}
                     <span className="ml-1.5 text-lg font-bold text-muted">
-                      / Monat
+                      einmalig*
                     </span>
                   </p>
                   <p className="mt-2 text-xs font-semibold text-muted">

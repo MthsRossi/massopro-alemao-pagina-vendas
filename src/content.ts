@@ -54,7 +54,7 @@ export const CONTENT = {
       "260 Protokolle in 10 Kategorien",
       "16 Technik-Videokurse inklusive",
       "App für Smartphone, Tablet & PC",
-      "7 Tage Geld-zurück-Garantie",
+      "Einmalzahlung · Lebenslanger Zugriff",
     ],
   },
 
@@ -324,7 +324,7 @@ export const CONTENT = {
   offer: {
     title: "Alles, was heute sofort für dich freigeschaltet wird",
     subtitle:
-      "Ein vollständiges Praxis-System, das dich weniger kostet als eine einzige halbe Tasse Kaffee pro Woche.",
+      "Ein vollständiges Praxis-System mit lebenslangem Zugriff für eine einzige Zahlung ohne Abo und ohne Folgekosten.",
     stackItems: [
       {
         title: "MassoPro-Bibliothek (+150 Kern-Massageabläufe, aktuell 220 im Katalog)",
@@ -366,7 +366,7 @@ export const CONTENT = {
         isBonus: true,
       },
     ] as ValueStackItem[],
-    cardBadge: "VOLLER ZUGRIFF · MONATSABO",
+    cardBadge: "VOLLER ZUGRIFF · EINMALZAHLUNG",
     cardBullets: [
       "Über 150 sofort einsetzbare Massageabläufe (aktuell 260 Protokolle in der App)",
       "10 Fachkategorien nach Körperregion, Ziel, Dauer und Zielgruppe filterbar",
@@ -378,9 +378,9 @@ export const CONTENT = {
       "Bonus 3: +20 Bonus-Massageabläufe",
       "Bonus 4: Leitfaden für Pakete und Preise mit Margen-Rechner",
     ],
-    ctaLabel: "Jetzt MassoPro für 9,90 € / Monat freischalten",
+    ctaLabel: "Jetzt MassoPro einmalig freischalten",
     currencyNote:
-      "Monatlich abgerechnet, jederzeit ohne Mindestlaufzeit kündbar. Sicherer Checkout mit sofortigem E-Mail-Zugang.",
+      "* Abrechnung über den internationalen Cakto-Checkout in USD (10,90 USD, entspricht ca. 9,90 € je nach Tageskurs). Einmalzahlung, kein Abo.",
   },
 
   guarantee: {
@@ -421,9 +421,9 @@ export const CONTENT = {
         "Direkt nach Bestätigung deiner Zahlung wird dein Konto automatisch erstellt und du erhältst deinen persönlichen Einladungslink per E-Mail. Dort vergibst du dein Passwort und hast sofort vollen Zugriff auf alle Abläufe, Videos und Boni.",
     },
     {
-      question: "Wie funktioniert das Monatsabo und wie kann ich kündigen?",
+      question: "Ist das ein Abo oder eine Einmalzahlung?",
       answer:
-        "Das MassoPro-Abo kostet 9,90 € pro Monat und läuft ohne Mindestlaufzeit. Du kannst jederzeit unkompliziert kündigen und behältst deinen Zugriff bis zum Ende des bereits bezahlten Abrechnungszeitraums.",
+        "MassoPro ist eine einmalige Zahlung von 10,90 USD (entspricht ca. 9,90 €). Es gibt kein Abo, keine automatische Verlängerung und keine versteckten Folgekosten. Dein Zugang bleibt dauerhaft aktiv.",
     },
     {
       question: "Funktioniert die App auf meinem Smartphone, Tablet und Laptop?",
@@ -441,7 +441,7 @@ export const CONTENT = {
         "Nein. MassoPro ist ein vollständig digitales System ohne Versandkosten und Wartezeit. Dadurch kannst du in Sekunden suchen, Videos abspielen und erhältst alle künftigen Updates automatisch kostenlos.",
     },
     {
-      question: "Sind die 4 Boni wirklich im Preis von 9,90 € pro Monat enthalten?",
+      question: "Sind die 4 Boni wirklich im einmaligen Preis enthalten?",
       answer:
         "Ja. Die digitale Anamnese-Checkliste, der interaktive Behandlungsplaner, die Bonus-Massageabläufe und der Leitfaden für Pakete und Preise mit Rechner sind bereits fest in deiner App integriert.",
     },
@@ -455,8 +455,8 @@ export const CONTENT = {
   finalClose: {
     title: "Weniger improvisieren. Mehr Sicherheit, Vielfalt und Stammkunden bei jeder Behandlung.",
     subtitle:
-      "Starte heute für 9,90 € pro Monat mit sofortigem Zugriff auf alle Massageabläufe, 16 Videokurse und alle 4 Praxis-Boni.",
+      "Starte heute mit einmaligem Zugang für ca. 9,90 € (10,90 USD) zu allen Massageabläufen, 16 Videokursen und allen 4 Praxis-Boni.",
     ctaLabel: "Zur Angebotsübersicht",
-    microcopy: "Sofortiger Zugriff · 7 Tage Garantie · jederzeit kündbar",
+    microcopy: "Sofortiger Zugriff · Einmalzahlung · 7 Tage Geld-zurück-Garantie",
   },
 };
