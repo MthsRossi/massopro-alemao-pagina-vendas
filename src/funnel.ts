@@ -153,7 +153,7 @@ export const FUNNEL_OFFERS: Record<FunnelStepId, FunnelOfferConfig> = {
     declineLabelDe: "Nein danke, ich möchte auf den 56-Karten-Atlas & die 10 DSGVO-Formulare verzichten",
     declineLabelPt: "Não obrigado, quero dispensar o Atlas 56 Mapas e os 10 Formulários DSGVO",
     declineHref: "/downsell-1",
-    checkoutUrl: import.meta.env.VITE_CAKTO_UPSELL1_URL || "#cakto-upsell-1"
+    checkoutUrl: import.meta.env.VITE_CAKTO_UPSELL1_URL || "https://pay.cakto.com.br/38w9ba8"
   },
 
   "downsell-1": {
@@ -240,7 +240,7 @@ export const FUNNEL_OFFERS: Record<FunnelStepId, FunnelOfferConfig> = {
     declineLabelDe: "Nein danke, weiter zum nächsten Schritt ohne den Atlas",
     declineLabelPt: "Não obrigado, seguir para a próxima etapa sem o Atlas",
     declineHref: "/upsell-2",
-    checkoutUrl: import.meta.env.VITE_CAKTO_DOWNSELL1_URL || "#cakto-downsell-1"
+    checkoutUrl: import.meta.env.VITE_CAKTO_DOWNSELL1_URL || "https://pay.cakto.com.br/ejta842"
   },
 
   "upsell-2": {
@@ -331,7 +331,7 @@ export const FUNNEL_OFFERS: Record<FunnelStepId, FunnelOfferConfig> = {
     declineLabelDe: "Nein danke, ich möchte auf die 120 Vorlagen & das Social-Media-Kit verzichten",
     declineLabelPt: "Não obrigado, dispensar as 120 Mensagens e o Kit Social Media",
     declineHref: "/downsell-2",
-    checkoutUrl: import.meta.env.VITE_CAKTO_UPSELL2_URL || "#cakto-upsell-2"
+    checkoutUrl: import.meta.env.VITE_CAKTO_UPSELL2_URL || "https://pay.cakto.com.br/bihd3eh"
   },
 
   "downsell-2": {
@@ -409,6 +409,6 @@ export const FUNNEL_OFFERS: Record<FunnelStepId, FunnelOfferConfig> = {
     declineLabelDe: "Nein danke, ich möchte direkt zu meinem MassoPro-Zugang weitergehen",
     declineLabelPt: "Não obrigado, ir direto para o meu acesso do MassoPro",
     declineHref: "/danke",
-    checkoutUrl: import.meta.env.VITE_CAKTO_DOWNSELL2_URL || "#cakto-downsell-2"
+    checkoutUrl: import.meta.env.VITE_CAKTO_DOWNSELL2_URL || "https://pay.cakto.com.br/tkx27rk"
   }
 };
