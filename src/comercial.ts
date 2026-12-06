@@ -16,7 +16,7 @@ export const COMERCIAL = {
     "https://pay.cakto.com.br/jgumpce",
   appUrl:
     import.meta.env.VITE_APP_URL ||
-    "https://massopro-alemao-aplicativo.vercel.app",
+    "https://massopro-mitglieder.vercel.app",
   supportEmail: "kontakt@massopro.de",
   year: 2026,
 } as const;

@@ -150,22 +150,6 @@ export function App() {
               {copy.hero.subheadline}
             </p>
 
-            {/* Quick Doppler Metric Pills */}
-            <div className="mx-auto mt-5 flex max-w-4xl flex-wrap items-center justify-center gap-2">
-              {copy.hero.quickPills.map((pill) => {
-                const Icon = PILL_ICONS[pill.key as keyof typeof PILL_ICONS];
-                return (
-                  <span
-                    key={pill.label}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-bold text-ink shadow-2xs"
-                  >
-                    <Icon className="size-3.5 text-emerald-action" aria-hidden="true" />
-                    {pill.label}
-                  </span>
-                );
-              })}
-            </div>
-
             {/* Hero Mockup */}
             <div className="mx-auto mt-6 max-w-3xl">
               <img
@@ -180,6 +164,22 @@ export function App() {
                 decoding="sync"
                 className="shadow-hero mx-auto h-auto w-full rounded-2xl"
               />
+            </div>
+
+            {/* Quick Doppler Metric Pills (below mockup) */}
+            <div className="mx-auto mt-6 flex max-w-4xl flex-wrap items-center justify-center gap-2">
+              {copy.hero.quickPills.map((pill) => {
+                const Icon = PILL_ICONS[pill.key as keyof typeof PILL_ICONS];
+                return (
+                  <span
+                    key={pill.label}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-bold text-ink shadow-2xs"
+                  >
+                    <Icon className="size-3.5 text-emerald-action" aria-hidden="true" />
+                    {pill.label}
+                  </span>
+                );
+              })}
             </div>
 
             <div className="mt-7 flex flex-col items-center gap-3">
