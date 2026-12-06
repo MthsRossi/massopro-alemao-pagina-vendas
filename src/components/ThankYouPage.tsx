@@ -37,7 +37,7 @@ export function ThankYouPage() {
               <div>
                 <h2 className="text-lg font-bold text-ink">2. Passwort festlegen und sofort starten</h2>
                 <p className="mt-1 text-sm leading-relaxed text-muted">
-                  Über den Link in deiner E-Mail vergibst du dein eigenes Passwort und öffnest direkt alle 260 Massageabläufe, 16 Videokurse und alle 4 Praxis-Boni.
+                  Über den Link in deiner E-Mail vergibst du dein eigenes Passwort und öffnest direkt alle 260 Massageabläufe, 16 Videokurse, alle 4 Praxis-Boni sowie deine gebuchten Pro-Erweiterungen (Visueller Atlas, DSGVO-Formulare, 120 Vorlagen &amp; Social-Media-Kit).
                 </p>
               </div>
             </div>

@@ -40,7 +40,9 @@ import { CONTENT_PT } from "./content-pt";
 import { CtaButton } from "./components/CtaButton";
 import { PreviewCarousel } from "./components/PreviewCarousel";
 import { FaqAccordion } from "./components/FaqAccordion";
+import { FunnelPage } from "./components/FunnelPage";
 import { ThankYouPage } from "./components/ThankYouPage";
+import type { FunnelStepId } from "./funnel";
 
 const PILL_ICONS = {
   protocols: BookOpen,
@@ -125,14 +127,27 @@ export function App() {
   }, []);
 
   const path =
-    typeof window !== "undefined" ? window.location.pathname.toLowerCase() : "/";
+    typeof window !== "undefined" ? window.location.pathname.toLowerCase().replace(/\/+$/, "") || "/" : "/";
+
+  const copy = adminMode && lang === "pt" ? CONTENT_PT : CONTENT;
+  const isPt = adminMode && lang === "pt";
+
+  const funnelSteps: FunnelStepId[] = ["upsell-1", "downsell-1", "upsell-2", "downsell-2"];
+  const matchedFunnel = funnelSteps.find((s) => path === `/${s}`);
+  if (matchedFunnel) {
+    return (
+      <FunnelPage
+        stepId={matchedFunnel}
+        adminMode={adminMode}
+        isPt={isPt}
+        onToggleLang={() => setLang((prev) => (prev === "de" ? "pt" : "de"))}
+      />
+    );
+  }
 
   if (path === "/danke" || path === "/gracias" || path === "/obrigado") {
     return <ThankYouPage />;
   }
-
-  const copy = adminMode && lang === "pt" ? CONTENT_PT : CONTENT;
-  const isPt = adminMode && lang === "pt";
 
   const stackTotal = copy.offer.stackItems.reduce(
     (sum, item) => sum + item.valueEur,
