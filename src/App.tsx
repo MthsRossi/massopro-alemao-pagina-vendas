@@ -102,6 +102,28 @@ export function App() {
     }
   }, []);
 
+  useEffect(() => {
+    if (typeof window === "undefined" || typeof IntersectionObserver === "undefined") return;
+    const target = document.getElementById("angebot");
+    if (!target) return;
+    let sent = false;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (sent) return;
+        if (entries.some((e) => e.isIntersecting)) {
+          sent = true;
+          const nt = (window as unknown as { NexusTrack?: { track?: (ev: string) => void } })
+            .NexusTrack;
+          nt?.track?.("ViewContent");
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 },
+    );
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, []);
+
   const path =
     typeof window !== "undefined" ? window.location.pathname.toLowerCase() : "/";
 
