@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import {
   Activity,
   AlertTriangle,
@@ -17,6 +18,7 @@ import {
   HeartPulse,
   Home,
   Infinity as InfinityIcon,
+  Languages,
   Layers,
   ListChecks,
   Lock,
@@ -29,10 +31,12 @@ import {
   Target,
   TrendingUp,
   Waves,
+  X,
   Zap,
 } from "lucide-react";
 import { COMERCIAL, formatEuro } from "./comercial";
 import { CONTENT } from "./content";
+import { CONTENT_PT } from "./content-pt";
 import { CtaButton } from "./components/CtaButton";
 import { PreviewCarousel } from "./components/PreviewCarousel";
 import { FaqAccordion } from "./components/FaqAccordion";
@@ -78,6 +82,26 @@ const BONUS_ICONS = [ClipboardCheck, Calendar, Crown, TrendingUp];
 const POST_ICONS = [CreditCard, MailCheck, Sparkles];
 
 export function App() {
+  const [adminMode, setAdminMode] = useState(false);
+  const [lang, setLang] = useState<"de" | "pt">("de");
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const adminParam = params.get("admin");
+    if (adminParam === "pt" || adminParam === "1" || adminParam === "true") {
+      localStorage.setItem("massopro_sales_admin", "1");
+      setAdminMode(true);
+      if (adminParam === "pt") setLang("pt");
+    } else if (adminParam === "0" || adminParam === "off") {
+      localStorage.removeItem("massopro_sales_admin");
+      setAdminMode(false);
+      setLang("de");
+    } else if (localStorage.getItem("massopro_sales_admin") === "1") {
+      setAdminMode(true);
+    }
+  }, []);
+
   const path =
     typeof window !== "undefined" ? window.location.pathname.toLowerCase() : "/";
 
@@ -85,7 +109,10 @@ export function App() {
     return <ThankYouPage />;
   }
 
-  const stackTotal = CONTENT.offer.stackItems.reduce(
+  const copy = adminMode && lang === "pt" ? CONTENT_PT : CONTENT;
+  const isPt = adminMode && lang === "pt";
+
+  const stackTotal = copy.offer.stackItems.reduce(
     (sum, item) => sum + item.valueEur,
     0,
   );
@@ -96,7 +123,7 @@ export function App() {
       <div className="bg-gradient-to-r from-ink via-ink-soft to-ink px-4 py-2 text-center text-[11px] font-bold tracking-wider text-white uppercase sm:text-xs">
         <span className="inline-flex items-center justify-center gap-1.5">
           <Zap className="size-3.5 shrink-0 fill-gold text-gold" aria-hidden="true" />
-          <span>{CONTENT.topBar}</span>
+          <span>{copy.topBar}</span>
         </span>
       </div>
 
@@ -108,24 +135,24 @@ export function App() {
           <div className="relative z-10 mx-auto max-w-5xl text-center">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-action/25 bg-emerald-tint px-3.5 py-1 text-[11px] font-extrabold tracking-widest text-emerald-action uppercase">
               <Sparkles className="size-3.5" aria-hidden="true" />
-              {CONTENT.hero.badge}
+              {copy.hero.badge}
             </span>
 
             <h1 className="mx-auto mt-4 max-w-4xl text-3xl font-extrabold leading-[1.06] tracking-tight text-ink sm:text-5xl lg:text-[3.4rem]">
-              {CONTENT.hero.headlineStart}{" "}
+              {copy.hero.headlineStart}{" "}
               <span className="bg-gradient-to-r from-emerald-action to-emerald-bright bg-clip-text text-transparent">
-                {CONTENT.hero.headlineHighlight}
+                {copy.hero.headlineHighlight}
               </span>{" "}
-              {CONTENT.hero.headlineEnd}
+              {copy.hero.headlineEnd}
             </h1>
 
             <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
-              {CONTENT.hero.subheadline}
+              {copy.hero.subheadline}
             </p>
 
             {/* Quick Doppler Metric Pills */}
             <div className="mx-auto mt-5 flex max-w-4xl flex-wrap items-center justify-center gap-2">
-              {CONTENT.hero.quickPills.map((pill) => {
+              {copy.hero.quickPills.map((pill) => {
                 const Icon = PILL_ICONS[pill.key as keyof typeof PILL_ICONS];
                 return (
                   <span
@@ -157,18 +184,20 @@ export function App() {
 
             <div className="mt-7 flex flex-col items-center gap-3">
               <CtaButton
-                label={CONTENT.hero.ctaLabel}
-                href={CONTENT.hero.ctaHref}
+                label={copy.hero.ctaLabel}
+                href={copy.hero.ctaHref}
               />
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted">
                 <ShieldCheck className="size-4 text-emerald-action" aria-hidden="true" />
-                Sofortiger Zugriff · 7 Tage Geld-zurück-Garantie
+                {isPt
+                  ? "Acesso imediato · Garantia de 7 dias"
+                  : "Sofortiger Zugriff · 7 Tage Geld-zurück-Garantie"}
               </span>
             </div>
 
             {/* 3 Sharp Benefit Chips */}
             <div className="mx-auto mt-7 grid max-w-4xl gap-3 text-left sm:grid-cols-3">
-              {CONTENT.hero.bullets.map((bullet, i) => {
+              {copy.hero.bullets.map((bullet, i) => {
                 const BulletIcon = [Zap, ListChecks, ShieldCheck][i];
                 return (
                   <div
@@ -194,15 +223,15 @@ export function App() {
             <div className="mx-auto max-w-2xl text-center">
               <span className="inline-flex items-center gap-1.5 text-xs font-extrabold tracking-widest text-emerald-action uppercase">
                 <Activity className="size-3.5" aria-hidden="true" />
-                {CONTENT.secrets.eyebrow}
+                {copy.secrets.eyebrow}
               </span>
               <h2 className="mt-2 text-2xl font-extrabold leading-tight text-ink sm:text-3xl">
-                {CONTENT.secrets.title}
+                {copy.secrets.title}
               </h2>
             </div>
 
             <div className="mt-8 grid gap-4 md:grid-cols-3">
-              {CONTENT.secrets.items.map((secret, idx) => {
+              {copy.secrets.items.map((secret, idx) => {
                 const style = SECRET_STYLES[idx];
                 const Icon = style.icon;
                 return (
@@ -246,18 +275,18 @@ export function App() {
             <div className="mx-auto max-w-2xl text-center">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3.5 py-1 text-[11px] font-extrabold tracking-widest text-emerald-action uppercase ring-1 ring-line">
                 <Smartphone className="size-3.5" aria-hidden="true" />
-                {CONTENT.previews.eyebrow}
+                {copy.previews.eyebrow}
               </span>
               <h2 className="mt-3 text-2xl font-extrabold leading-tight text-ink sm:text-4xl">
-                {CONTENT.previews.title}
+                {copy.previews.title}
               </h2>
               <p className="mt-2.5 text-sm leading-relaxed text-muted sm:text-base">
-                {CONTENT.previews.subtitle}
+                {copy.previews.subtitle}
               </p>
             </div>
 
             <div className="mt-8">
-              <PreviewCarousel screens={CONTENT.previews.screens} />
+              <PreviewCarousel screens={copy.previews.screens} />
             </div>
 
             {/* Compact 10 Categories Icon Grid (high scannability, low scroll height) */}
@@ -265,14 +294,16 @@ export function App() {
               <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                 <h3 className="flex items-center gap-2 text-sm font-extrabold text-ink sm:text-base">
                   <Layers className="size-4 text-emerald-action" aria-hidden="true" />
-                  Alle 10 Fachkategorien + 16 deutsche Videokurse enthalten
+                  {isPt
+                    ? "Todas as 10 categorias + 16 videoaulas em alemão inclusas"
+                    : "Alle 10 Fachkategorien + 16 deutsche Videokurse enthalten"}
                 </h3>
                 <span className="rounded-full bg-emerald-tint px-3 py-1 text-xs font-bold text-emerald-action">
-                  260 Protokolle abrufbar
+                  {isPt ? "260 protocolos liberados" : "260 Protokolle abrufbar"}
                 </span>
               </div>
               <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-5">
-                {CONTENT.previews.categories.map((cat, idx) => {
+                {copy.previews.categories.map((cat, idx) => {
                   const cfg = CATEGORY_ICONS[idx % CATEGORY_ICONS.length];
                   const Icon = cfg.icon;
                   return (
@@ -290,7 +321,7 @@ export function App() {
                           {cat.name}
                         </p>
                         <p className="text-[11px] font-medium text-muted">
-                          {cat.count} Abläufe
+                          {cat.count} {isPt ? "sequências" : "Abläufe"}
                         </p>
                       </div>
                     </div>
@@ -322,14 +353,14 @@ export function App() {
               <div>
                 <span className="inline-flex items-center gap-1.5 text-xs font-extrabold tracking-widest text-gold uppercase">
                   <Sparkles className="size-3.5" aria-hidden="true" />
-                  {CONTENT.mechanism.eyebrow}
+                  {copy.mechanism.eyebrow}
                 </span>
                 <h2 className="mt-2 text-2xl font-extrabold leading-tight text-white sm:text-3xl">
-                  {CONTENT.mechanism.title}
+                  {copy.mechanism.title}
                 </h2>
 
                 <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                  {CONTENT.mechanism.steps.map((step, i) => {
+                  {copy.mechanism.steps.map((step, i) => {
                     const Icon = MECHANISM_ICONS[i];
                     return (
                       <div
@@ -353,7 +384,7 @@ export function App() {
                 </div>
 
                 <div className="mt-6">
-                  <CtaButton label={CONTENT.mechanism.ctaLabel} href="#angebot" />
+                  <CtaButton label={copy.mechanism.ctaLabel} href="#angebot" />
                 </div>
               </div>
             </div>
@@ -369,15 +400,15 @@ export function App() {
             <div className="mx-auto max-w-2xl text-center">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-gold-soft px-3.5 py-1 text-[11px] font-extrabold tracking-widest text-gold-dark uppercase">
                 <Gift className="size-3.5" aria-hidden="true" />
-                {CONTENT.bonuses.eyebrow}
+                {copy.bonuses.eyebrow}
               </span>
               <h2 className="mt-3 text-2xl font-extrabold leading-tight text-ink sm:text-4xl">
-                {CONTENT.bonuses.title}
+                {copy.bonuses.title}
               </h2>
             </div>
 
             <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {CONTENT.bonuses.items.map((bonus, i) => {
+              {copy.bonuses.items.map((bonus, i) => {
                 const Icon = BONUS_ICONS[i];
                 return (
                   <article
@@ -397,7 +428,7 @@ export function App() {
                         className="h-full w-full object-cover"
                       />
                       <span className="absolute top-3 right-3 rounded-full bg-emerald-action px-2.5 py-1 text-[10px] font-extrabold tracking-wider text-white uppercase shadow-sm">
-                        GRATIS DABEI
+                        {isPt ? "GRÁTIS INCLUSO" : "GRATIS DABEI"}
                       </span>
                     </div>
                     <div className="flex flex-1 flex-col p-4">
@@ -437,10 +468,10 @@ export function App() {
             <div className="mx-auto max-w-2xl text-center">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-gold/15 px-3.5 py-1 text-[11px] font-extrabold tracking-widest text-gold uppercase">
                 <Crown className="size-3.5" aria-hidden="true" />
-                {CONTENT.offer.eyebrow}
+                {copy.offer.eyebrow}
               </span>
               <h2 className="mt-3 text-2xl font-extrabold leading-tight text-white sm:text-4xl">
-                {CONTENT.offer.title}
+                {copy.offer.title}
               </h2>
             </div>
 
@@ -448,10 +479,10 @@ export function App() {
               {/* Left: Russell Brunson Dashed Value Stack */}
               <div className="rounded-3xl border-2 border-dashed border-gold/55 bg-ink-soft/80 p-5 sm:p-7">
                 <p className="text-xs font-extrabold tracking-widest text-gold uppercase">
-                  Dein komplettes Paket im Überblick
+                  {isPt ? "Tudo o que você recebe hoje" : "Dein komplettes Paket im Überblick"}
                 </p>
                 <ul className="mt-4 divide-y divide-white/10">
-                  {CONTENT.offer.stackItems.map((item) => (
+                  {copy.offer.stackItems.map((item) => (
                     <li
                       key={item.title}
                       className="flex items-start justify-between gap-3 py-3 first:pt-0 last:pb-0"
@@ -482,7 +513,7 @@ export function App() {
 
                 <div className="mt-5 flex items-center justify-between border-t border-white/15 pt-4">
                   <span className="font-display text-sm font-bold text-white/80">
-                    Gesamtwert:
+                    {isPt ? "Valor total:" : "Gesamtwert:"}
                   </span>
                   <span className="font-display text-2xl font-extrabold text-gold line-through">
                     {formatEuro(stackTotal)}
@@ -495,7 +526,7 @@ export function App() {
                 <div className="flex justify-center">
                   <span className="relative z-10 -mb-4 inline-flex items-center gap-1.5 rounded-full bg-gold px-4 py-1.5 font-display text-[11px] font-extrabold tracking-widest text-ink uppercase shadow-md">
                     <Zap className="size-3.5 fill-ink" aria-hidden="true" />
-                    {CONTENT.offer.cardBadge}
+                    {copy.offer.cardBadge}
                   </span>
                 </div>
 
@@ -513,7 +544,7 @@ export function App() {
                   </div>
 
                   <ul className="mt-5 space-y-2 border-y border-line py-4">
-                    {CONTENT.offer.cardHighlights.map((item) => (
+                    {copy.offer.cardHighlights.map((item) => (
                       <li
                         key={item}
                         className="flex items-center gap-2.5 text-sm font-semibold text-ink"
@@ -528,26 +559,28 @@ export function App() {
 
                   <div className="mt-5 text-center">
                     <p className="text-xs font-bold text-muted">
-                      Statt{" "}
+                      {isPt ? "De" : "Statt"}{" "}
                       <span className="line-through">
                         {formatEuro(stackTotal)}
                       </span>{" "}
-                      heute einmalig nur:
+                      {isPt ? "hoje por apenas:" : "heute einmalig nur:"}
                     </p>
                     <p className="mt-1 font-display text-5xl font-extrabold tracking-tight text-emerald-action">
                       {COMERCIAL.priceFormatted}
                       <span className="ml-1.5 text-base font-bold text-muted">
-                        einmalig*
+                        {isPt ? "pagamento único*" : "einmalig*"}
                       </span>
                     </p>
                     <p className="mt-1.5 text-xs font-semibold text-muted">
-                      {COMERCIAL.billingTerms}
+                      {isPt
+                        ? "Pagamento único · Acesso vitalício · Sem custos recorrentes"
+                        : COMERCIAL.billingTerms}
                     </p>
                   </div>
 
                   <div className="mt-5">
                     <CtaButton
-                      label={CONTENT.offer.ctaLabel}
+                      label={copy.offer.ctaLabel}
                       href={COMERCIAL.checkoutUrl}
                       external={COMERCIAL.checkoutUrl.startsWith("http")}
                       fullWidth
@@ -557,20 +590,20 @@ export function App() {
                   <div className="mt-4 flex flex-wrap items-center justify-center gap-4 text-xs font-semibold text-muted">
                     <span className="inline-flex items-center gap-1">
                       <Lock className="size-3.5 text-emerald-action" aria-hidden="true" />
-                      SSL-Checkout
+                      {isPt ? "Checkout SSL" : "SSL-Checkout"}
                     </span>
                     <span className="inline-flex items-center gap-1">
                       <ShieldCheck className="size-3.5 text-emerald-action" aria-hidden="true" />
-                      7 Tage Garantie
+                      {isPt ? "Garantia 7 dias" : "7 Tage Garantie"}
                     </span>
                     <span className="inline-flex items-center gap-1">
                       <InfinityIcon className="size-3.5 text-emerald-action" aria-hidden="true" />
-                      Kein Abo
+                      {isPt ? "Sem assinatura" : "Kein Abo"}
                     </span>
                   </div>
                 </div>
                 <p className="mt-3 text-center text-[11px] leading-relaxed text-white/65">
-                  {CONTENT.offer.currencyNote}
+                  {copy.offer.currencyNote}
                 </p>
               </div>
             </div>
@@ -587,17 +620,17 @@ export function App() {
               </div>
               <div>
                 <h2 className="text-xl font-extrabold text-ink sm:text-2xl">
-                  {CONTENT.guarantee.title}
+                  {copy.guarantee.title}
                 </h2>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                  {CONTENT.guarantee.description}
+                  {copy.guarantee.description}
                 </p>
               </div>
             </div>
 
             {/* 3 Mini Post-Purchase Steps */}
             <div className="grid gap-3 sm:grid-cols-3">
-              {CONTENT.postPurchase.map((step, idx) => {
+              {copy.postPurchase.map((step, idx) => {
                 const Icon = POST_ICONS[idx];
                 return (
                   <div
@@ -621,10 +654,10 @@ export function App() {
             {/* Concise 5-Question FAQ */}
             <div className="mx-auto max-w-3xl pt-2">
               <h2 className="text-center text-2xl font-extrabold text-ink sm:text-3xl">
-                Häufige Fragen
+                {isPt ? "Perguntas Frequentes" : "Häufige Fragen"}
               </h2>
               <div className="mt-6">
-                <FaqAccordion items={CONTENT.faq} />
+                <FaqAccordion items={copy.faq} />
               </div>
             </div>
           </div>
@@ -634,13 +667,13 @@ export function App() {
         <section className="bg-sand px-4 py-12 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-4xl rounded-3xl bg-ink px-6 py-10 text-center text-white sm:px-10">
             <h2 className="mx-auto max-w-2xl text-2xl font-extrabold leading-tight sm:text-3xl">
-              {CONTENT.finalClose.title}
+              {copy.finalClose.title}
             </h2>
             <p className="mx-auto mt-3 max-w-lg text-sm text-white/75 sm:text-base">
-              {CONTENT.finalClose.subtitle}
+              {copy.finalClose.subtitle}
             </p>
             <div className="mt-6 flex justify-center">
-              <CtaButton label={CONTENT.finalClose.ctaLabel} href="#angebot" />
+              <CtaButton label={copy.finalClose.ctaLabel} href="#angebot" />
             </div>
           </div>
         </section>
@@ -654,16 +687,42 @@ export function App() {
           <div className="flex items-center gap-4">
             <span className="inline-flex items-center gap-1">
               <Lock className="size-3.5" aria-hidden="true" />
-              Sichere Zahlung
+              {isPt ? "Pagamento seguro" : "Sichere Zahlung"}
             </span>
             <span className="inline-flex items-center gap-1">
               <ShieldCheck className="size-3.5" aria-hidden="true" />
-              SSL-verschlüsselt
+              {isPt ? "Criptografia SSL" : "SSL-verschlüsselt"}
             </span>
           </div>
           <p>© {COMERCIAL.year} MassoPro.</p>
         </div>
       </footer>
+
+      {/* Admin-only floating language switcher (never shown to regular German visitors) */}
+      {adminMode ? (
+        <div className="fixed right-4 bottom-4 z-50 flex items-center gap-1.5 rounded-full border border-gold/60 bg-ink px-3 py-2 text-xs font-bold text-white shadow-2xl">
+          <button
+            type="button"
+            onClick={() => setLang((l) => (l === "de" ? "pt" : "de"))}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-gold px-3 py-1 text-ink transition-opacity hover:opacity-90"
+          >
+            <Languages className="size-3.5" />
+            <span>{lang === "pt" ? "Admin: PT → Ver DE" : "Admin: DE → Traduzir PT"}</span>
+          </button>
+          <button
+            type="button"
+            title="Ocultar modo admin"
+            onClick={() => {
+              localStorage.removeItem("massopro_sales_admin");
+              setAdminMode(false);
+              setLang("de");
+            }}
+            className="grid size-6 cursor-pointer place-items-center rounded-full text-white/70 hover:bg-white/10 hover:text-white"
+          >
+            <X className="size-3.5" />
+          </button>
+        </div>
+      ) : null}
     </div>
   );
 }
