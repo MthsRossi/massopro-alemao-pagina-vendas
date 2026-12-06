@@ -1,0 +1,72 @@
+@import "@fontsource/outfit/600.css";
+@import "@fontsource/outfit/700.css";
+@import "@fontsource/outfit/800.css";
+@import "@fontsource/dm-sans/400.css";
+@import "@fontsource/dm-sans/500.css";
+@import "@fontsource/dm-sans/600.css";
+@import "@fontsource/dm-sans/700.css";
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --color-ink: #0f2920;
+  --color-ink-soft: #173a2e;
+  --color-cream: #faf8f2;
+  --color-sand: #f2ede2;
+  --color-surface: #ffffff;
+  --color-emerald-action: #157a55;
+  --color-emerald-hover: #106344;
+  --color-emerald-tint: #e6f4ee;
+  --color-gold: #c9a227;
+  --color-gold-soft: #f7eed1;
+  --color-gold-dark: #8c6d10;
+  --color-muted: #50645c;
+  --color-line: #e2ddd0;
+  --color-danger: #c6392c;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+.shadow-hero {
+  box-shadow: 0 28px 60px -24px rgba(15, 41, 32, 0.28);
+}
+
+.shadow-offer {
+  box-shadow: 0 32px 72px -24px rgba(0, 0, 0, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
