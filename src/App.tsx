@@ -86,6 +86,7 @@ const POST_ICONS = [CreditCard, MailCheck, Sparkles];
 export function App() {
   const [adminMode, setAdminMode] = useState(false);
   const [lang, setLang] = useState<"de" | "pt">("de");
+  const [legalDoc, setLegalDoc] = useState<null | "datenschutz" | "agb" | "kontakt">(null);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -716,24 +717,209 @@ export function App() {
         </section>
       </main>
 
-      <footer className="border-t border-line bg-surface px-4 py-6 sm:px-6 lg:px-8">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 text-xs text-muted sm:flex-row">
-          <span className="font-display text-base font-extrabold text-ink">
-            Masso<span className="text-emerald-action">Pro</span>
-          </span>
-          <div className="flex items-center gap-4">
-            <span className="inline-flex items-center gap-1">
-              <Lock className="size-3.5" aria-hidden="true" />
-              {isPt ? "Pagamento seguro" : "Sichere Zahlung"}
+      <footer className="border-t border-line bg-surface px-4 py-8 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl space-y-5 text-xs text-muted">
+          <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
+            <span className="font-display text-base font-extrabold text-ink">
+              Masso<span className="text-emerald-action">Pro</span>
             </span>
-            <span className="inline-flex items-center gap-1">
-              <ShieldCheck className="size-3.5" aria-hidden="true" />
-              {isPt ? "Criptografia SSL" : "SSL-verschlüsselt"}
-            </span>
+
+            <nav
+              aria-label="Rechtliche Informationen"
+              className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-medium"
+            >
+              <button
+                type="button"
+                onClick={() => setLegalDoc("datenschutz")}
+                className="cursor-pointer transition-colors hover:text-ink hover:underline"
+              >
+                Datenschutz (DSGVO)
+              </button>
+              <button
+                type="button"
+                onClick={() => setLegalDoc("agb")}
+                className="cursor-pointer transition-colors hover:text-ink hover:underline"
+              >
+                AGB &amp; Widerrufsrecht
+              </button>
+              <button
+                type="button"
+                onClick={() => setLegalDoc("kontakt")}
+                className="cursor-pointer transition-colors hover:text-ink hover:underline"
+              >
+                Kontakt &amp; Rechtliche Hinweise
+              </button>
+            </nav>
+
+            <div className="flex items-center gap-4">
+              <span className="inline-flex items-center gap-1">
+                <Lock className="size-3.5" aria-hidden="true" />
+                {isPt ? "Pagamento seguro" : "Sichere Zahlung"}
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <ShieldCheck className="size-3.5" aria-hidden="true" />
+                {isPt ? "Criptografia SSL" : "SSL-verschlüsselt"}
+              </span>
+            </div>
           </div>
-          <p>© {COMERCIAL.year} MassoPro.</p>
+
+          <div className="space-y-1.5 border-t border-line/70 pt-4 text-center text-[11px] leading-relaxed text-muted/85">
+            <p>
+              Hinweis: Diese Website ist nicht Teil der Facebook-Website oder von Meta Platforms, Inc.
+              Zudem wird diese Website in keiner Weise von Facebook oder Meta unterstützt. FACEBOOK ist eine
+              eingetragene Marke von Meta Platforms, Inc.
+            </p>
+            <p>
+              Fachlicher Hinweis (HWG/HPG): Alle Inhalte von MassoPro dienen der fachlichen Weiterbildung
+              und Strukturierung von Wellness- und Massageanwendungen und stellen keine ärztliche,
+              medizinische oder heilkundliche Diagnose, Beratung oder Heilzusage dar. © {COMERCIAL.year} MassoPro · Kontakt:{" "}
+              <a
+                href={`mailto:${COMERCIAL.supportEmail}`}
+                className="underline hover:text-ink"
+              >
+                {COMERCIAL.supportEmail}
+              </a>
+            </p>
+          </div>
         </div>
       </footer>
+
+      {/* DACH Legal Modal (Datenschutz / AGB & Widerruf / Kontakt) */}
+      {legalDoc ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setLegalDoc(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-xs"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="flex max-h-[85vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl"
+          >
+            <div className="flex items-center justify-between border-b border-line px-5 py-4">
+              <h2 className="font-display text-lg font-extrabold text-ink">
+                {legalDoc === "datenschutz"
+                  ? "Datenschutzerklärung (EU-DSGVO)"
+                  : legalDoc === "agb"
+                    ? "AGB & 7-Tage-Widerrufsrecht"
+                    : "Kontakt & Rechtliche Hinweise"}
+              </h2>
+              <button
+                type="button"
+                onClick={() => setLegalDoc(null)}
+                aria-label="Schließen"
+                className="grid size-8 cursor-pointer place-items-center rounded-lg border border-line bg-cream text-ink hover:bg-sand"
+              >
+                <X className="size-4" />
+              </button>
+            </div>
+
+            <div className="flex-1 space-y-3.5 overflow-y-auto px-5 py-4 text-xs leading-relaxed text-ink/90 sm:text-sm">
+              {legalDoc === "datenschutz" ? (
+                <>
+                  <p>
+                    <strong>1. Verantwortliche Stelle &amp; Kontakt:</strong> MassoPro Digital Media ·
+                    E-Mail:{" "}
+                    <a href={`mailto:${COMERCIAL.supportEmail}`} className="underline">
+                      {COMERCIAL.supportEmail}
+                    </a>
+                    . Wir verarbeiten personenbezogene Daten ausschließlich gemäß der EU-Datenschutz-Grundverordnung (DSGVO).
+                  </p>
+                  <p>
+                    <strong>2. Zwecke der Verarbeitung (Art. 6 Abs. 1 lit. b &amp; f DSGVO):</strong>{" "}
+                    Beim Kauf und der Nutzung der MassoPro Web-App verarbeiten wir Name, E-Mail-Adresse und
+                    Zahlungsinformationen zur Vertragsabwicklung, Kontoeinrichtung und Bereitstellung des digitalen Zugangs.
+                  </p>
+                  <p>
+                    <strong>3. Zahlungsabwicklung &amp; Hosting:</strong> Die Zahlungsabwicklung erfolgt
+                    über unseren SSL-verschlüsselten Zahlungsdienstleister Cakto. Hosting und Authentifizierung
+                    erfolgen über Vercel und Supabase (EU-Serverregion Frankfurt / eu-central-1).
+                  </p>
+                  <p>
+                    <strong>4. Reichweitenmessung &amp; Conversion-Tracking:</strong> Zur Messung der
+                    Kampagnenwirksamkeit (Meta Ads / Conversion-API) werden pseudonymisierte Ereignisse
+                    (Seitenaufruf, Checkout-Start, Kauf) verarbeitet.
+                  </p>
+                  <p>
+                    <strong>5. Ihre Rechte (Art. 15–20 DSGVO):</strong> Sie haben jederzeit das Recht auf
+                    Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung sowie Datenübertragbarkeit.
+                    Wenden Sie sich dazu einfach per E-Mail an{" "}
+                    <a href={`mailto:${COMERCIAL.supportEmail}`} className="underline">
+                      {COMERCIAL.supportEmail}
+                    </a>
+                    .
+                  </p>
+                </>
+              ) : null}
+
+              {legalDoc === "agb" ? (
+                <>
+                  <p>
+                    <strong>1. Leistungsgegenstand:</strong> MassoPro ist eine rein digitale Praxis-Bibliothek
+                    (Web-App &amp; digitale PDF-/Grafik-Downloads) mit Massageabläufen, Technik-Videos und
+                    Praxis-Werkzeugen. Es erfolgt kein physischer Versand.
+                  </p>
+                  <p>
+                    <strong>2. Einmalzahlung &amp; Sofortzugang:</strong> Alle auf dieser Seite angegebenen
+                    Preise sind einmalige Endpreise ohne Abonnement und ohne automatische Verlängerung.
+                    Die Zugangsdaten werden unmittelbar nach Zahlungsbestätigung per E-Mail zugestellt.
+                  </p>
+                  <p>
+                    <strong>3. 7-Tage-Zufriedenheitsgarantie &amp; Erstattung:</strong> Sie können MassoPro
+                    7 Tage lang vollständig testen. Sollten Sie nicht zufrieden sein, senden Sie innerhalb von
+                    7 Tagen ab Kaufdatum eine kurze E-Mail an{" "}
+                    <a href={`mailto:${COMERCIAL.supportEmail}`} className="underline">
+                      {COMERCIAL.supportEmail}
+                    </a>{" "}
+                    (oder nutzen die Erstattungsfunktion in Ihrer Kaufbestätigung) und erhalten 100 % des
+                    Kaufbetrags zurück.
+                  </p>
+                  <p>
+                    <strong>4. Nutzungsrechte:</strong> Der Zugang ist personenbezogen für Ihre eigene
+                    berufliche Praxis bestimmt. Eine gewerbliche Weiterverbreitung oder der Weiterverkauf der
+                    Inhalte ist nicht gestattet.
+                  </p>
+                </>
+              ) : null}
+
+              {legalDoc === "kontakt" ? (
+                <>
+                  <p>
+                    <strong>Kundenservice &amp; Support:</strong> Bei Fragen zu Ihrer Bestellung, Ihrem
+                    Zugang oder zur Erstattung erreichen Sie unser Support-Team direkt unter{" "}
+                    <a href={`mailto:${COMERCIAL.supportEmail}`} className="font-semibold underline">
+                      {COMERCIAL.supportEmail}
+                    </a>
+                    . Antwortzeit in der Regel innerhalb von 24 Stunden (Mo.–Fr.).
+                  </p>
+                  <p>
+                    <strong>Plattform &amp; Zugang:</strong> Nach Abschluss der Bestellung erhalten Sie
+                    sofort Ihren persönlichen Zugangslink zu{" "}
+                    <span className="font-semibold">{COMERCIAL.appUrl}</span>.
+                  </p>
+                  <p>
+                    <strong>Fachliche &amp; rechtliche Abgrenzung (HWG / HPG):</strong> MassoPro richtet
+                    sich an Wellness-Masseure, Massagefachkräfte, Körpertherapeuten und Lernende. Alle Abläufe
+                    und Materialien dienen der strukturierten Wellness- und Präventionspraxis und geben keinerlei
+                    medizinische Heilversprechen ab. Bei gesundheitlichen Beschwerden oder Kontraindikationen
+                    ist stets ärztlicher Rat einzuholen.
+                  </p>
+                </>
+              ) : null}
+            </div>
+
+            <div className="flex justify-end border-t border-line bg-cream/60 px-5 py-3">
+              <button
+                type="button"
+                onClick={() => setLegalDoc(null)}
+                className="cursor-pointer rounded-xl bg-ink px-4 py-2 text-xs font-bold text-white hover:bg-ink-soft"
+              >
+                Schließen
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
 
       {/* Admin-only floating language switcher (never shown to regular German visitors) */}
       {adminMode ? (
