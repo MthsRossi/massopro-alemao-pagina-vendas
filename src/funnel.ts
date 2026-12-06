@@ -51,8 +51,16 @@ export interface FunnelOfferConfig {
   declineLabelPt: string;
   declineHref: string;
   checkoutUrl: string;
-  /** Optional Cakto 1-Click Upsell Offer ID (filled once generated in Cakto Dashboard) */
-  caktoOneClickHtml?: string;
+  /** Cakto 1-Click Upsell/Downsell official Web Component configuration */
+  caktoOneClick?: {
+    offerId: string;
+    offerType: "upsell" | "downsell";
+    appBaseUrl: string;
+    acceptUrl: string;
+    rejectUrl: string;
+    bgColor: string;
+    textColor: string;
+  };
 }
 
 export const FUNNEL_OFFERS: Record<FunnelStepId, FunnelOfferConfig> = {
@@ -153,7 +161,16 @@ export const FUNNEL_OFFERS: Record<FunnelStepId, FunnelOfferConfig> = {
     declineLabelDe: "Nein danke, ich möchte auf den 56-Karten-Atlas & die 10 DSGVO-Formulare verzichten",
     declineLabelPt: "Não obrigado, quero dispensar o Atlas 56 Mapas e os 10 Formulários DSGVO",
     declineHref: "/downsell-1",
-    checkoutUrl: import.meta.env.VITE_CAKTO_UPSELL1_URL || "https://pay.cakto.com.br/38w9ba8"
+    checkoutUrl: import.meta.env.VITE_CAKTO_UPSELL1_URL || "https://pay.cakto.com.br/38w9ba8",
+    caktoOneClick: {
+      offerId: "38w9ba8",
+      offerType: "upsell",
+      appBaseUrl: "https://app.cakto.com.br",
+      acceptUrl: "https://massopro-massageablaeufe.vercel.app/upsell-2",
+      rejectUrl: "https://massopro-massageablaeufe.vercel.app/downsell-1",
+      bgColor: "#0D4A38",
+      textColor: "#ffffff"
+    }
   },
 
   "downsell-1": {
@@ -240,7 +257,16 @@ export const FUNNEL_OFFERS: Record<FunnelStepId, FunnelOfferConfig> = {
     declineLabelDe: "Nein danke, weiter zum nächsten Schritt ohne den Atlas",
     declineLabelPt: "Não obrigado, seguir para a próxima etapa sem o Atlas",
     declineHref: "/upsell-2",
-    checkoutUrl: import.meta.env.VITE_CAKTO_DOWNSELL1_URL || "https://pay.cakto.com.br/ejta842"
+    checkoutUrl: import.meta.env.VITE_CAKTO_DOWNSELL1_URL || "https://pay.cakto.com.br/ejta842",
+    caktoOneClick: {
+      offerId: "ejta842",
+      offerType: "downsell",
+      appBaseUrl: "https://app.cakto.com.br",
+      acceptUrl: "https://massopro-massageablaeufe.vercel.app/upsell-2",
+      rejectUrl: "https://massopro-massageablaeufe.vercel.app/upsell-2",
+      bgColor: "#0D4A38",
+      textColor: "#ffffff"
+    }
   },
 
   "upsell-2": {
@@ -331,7 +357,16 @@ export const FUNNEL_OFFERS: Record<FunnelStepId, FunnelOfferConfig> = {
     declineLabelDe: "Nein danke, ich möchte auf die 120 Vorlagen & das Social-Media-Kit verzichten",
     declineLabelPt: "Não obrigado, dispensar as 120 Mensagens e o Kit Social Media",
     declineHref: "/downsell-2",
-    checkoutUrl: import.meta.env.VITE_CAKTO_UPSELL2_URL || "https://pay.cakto.com.br/bihd3eh"
+    checkoutUrl: import.meta.env.VITE_CAKTO_UPSELL2_URL || "https://pay.cakto.com.br/bihd3eh",
+    caktoOneClick: {
+      offerId: "bihd3eh",
+      offerType: "upsell",
+      appBaseUrl: "https://app.cakto.com.br",
+      acceptUrl: "https://massopro-massageablaeufe.vercel.app/danke",
+      rejectUrl: "https://massopro-massageablaeufe.vercel.app/downsell-2",
+      bgColor: "#0D4A38",
+      textColor: "#ffffff"
+    }
   },
 
   "downsell-2": {
@@ -409,6 +444,15 @@ export const FUNNEL_OFFERS: Record<FunnelStepId, FunnelOfferConfig> = {
     declineLabelDe: "Nein danke, ich möchte direkt zu meinem MassoPro-Zugang weitergehen",
     declineLabelPt: "Não obrigado, ir direto para o meu acesso do MassoPro",
     declineHref: "/danke",
-    checkoutUrl: import.meta.env.VITE_CAKTO_DOWNSELL2_URL || "https://pay.cakto.com.br/tkx27rk"
+    checkoutUrl: import.meta.env.VITE_CAKTO_DOWNSELL2_URL || "https://pay.cakto.com.br/tkx27rk",
+    caktoOneClick: {
+      offerId: "tkx27rk",
+      offerType: "downsell",
+      appBaseUrl: "https://app.cakto.com.br",
+      acceptUrl: "https://massopro-massageablaeufe.vercel.app/danke",
+      rejectUrl: "https://massopro-massageablaeufe.vercel.app/danke",
+      bgColor: "#0D4A38",
+      textColor: "#ffffff"
+    }
   }
 };

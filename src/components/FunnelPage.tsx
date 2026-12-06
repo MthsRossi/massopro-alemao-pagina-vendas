@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import {
   AlertTriangle,
   ArrowRight,
@@ -10,7 +10,74 @@ import {
   Sparkles,
 } from "lucide-react";
 import { COMERCIAL, formatEuro } from "../comercial";
-import { FUNNEL_OFFERS, type FunnelStepId } from "../funnel";
+import { FUNNEL_OFFERS, type FunnelOfferConfig, type FunnelStepId } from "../funnel";
+
+const CAKTO_UPSELL_SCRIPT_SRC =
+  "https://caktoscripts.nyc3.cdn.digitaloceanspaces.com/upsell.js";
+
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function CaktoOneClickButtons({
+  offer,
+  onAcceptClick,
+}: {
+  offer: FunnelOfferConfig;
+  onAcceptClick: () => void;
+}) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const onAcceptRef = useRef(onAcceptClick);
+  onAcceptRef.current = onAcceptClick;
+  const cfg = offer.caktoOneClick;
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || !cfg) return;
+
+    el.innerHTML = `
+      <cakto-upsell-buttons>
+        <cakto-upsell-accept
+          bg-color="${escapeHtml(cfg.bgColor)}"
+          text-color="${escapeHtml(cfg.textColor)}"
+          upsell-accept-url="${escapeHtml(cfg.acceptUrl)}"
+          offer-id="${escapeHtml(cfg.offerId)}"
+          app-base-url="${escapeHtml(cfg.appBaseUrl)}"
+          offer-type="${escapeHtml(cfg.offerType)}"
+          upsell-reject-url="${escapeHtml(cfg.rejectUrl)}"
+        >${escapeHtml(offer.acceptLabelDe)}</cakto-upsell-accept>
+        <cakto-upsell-reject
+          upsell-reject-url="${escapeHtml(cfg.rejectUrl)}"
+        >${escapeHtml(offer.declineLabelDe)}</cakto-upsell-reject>
+      </cakto-upsell-buttons>
+    `;
+
+    const acceptNode = el.querySelector("cakto-upsell-accept");
+    const handleClick = () => onAcceptRef.current();
+    acceptNode?.addEventListener("click", handleClick);
+
+    const existing = document.querySelector<HTMLScriptElement>(
+      `script[src="${CAKTO_UPSELL_SCRIPT_SRC}"]`
+    );
+    if (!existing) {
+      const script = document.createElement("script");
+      script.type = "text/javascript";
+      script.src = CAKTO_UPSELL_SCRIPT_SRC;
+      script.async = true;
+      document.body.appendChild(script);
+    }
+
+    return () => {
+      acceptNode?.removeEventListener("click", handleClick);
+    };
+  }, [cfg, offer.acceptLabelDe, offer.declineLabelDe]);
+
+  return <div ref={containerRef} className="cakto-oneclick-slot mt-6" />;
+}
 
 interface FunnelPageProps {
   stepId: FunnelStepId;
@@ -230,11 +297,12 @@ export function FunnelPage({
                 : `Du sparst sofort ${formatEuro(savings)} (${discountPct} % Rabatt · Abrechnung ${offer.priceUsdFormatted})`}
             </p>
 
-            {/* Cakto 1-Click Embed Slot OR Direct Cakto Checkout CTA */}
-            {offer.caktoOneClickHtml ? (
-              <div
-                className="mt-6"
-                dangerouslySetInnerHTML={{ __html: offer.caktoOneClickHtml }}
+            {/* Cakto 1-Click Official Web Components OR Direct Cakto Checkout Fallback */}
+            {offer.caktoOneClick ? (
+              <CaktoOneClickButtons
+                key={offer.id}
+                offer={offer}
+                onAcceptClick={handleAcceptClick}
               />
             ) : (
               <div className="mt-6 space-y-3">
