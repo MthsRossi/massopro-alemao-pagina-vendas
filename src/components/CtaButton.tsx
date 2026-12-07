@@ -68,14 +68,8 @@ export function CtaButton({
 
     const win = window as unknown as {
       NexusTrack?: { track?: (ev: string, data?: Record<string, unknown>) => void };
-      fbq?: (action: string, ev: string, data?: Record<string, unknown>) => void;
     };
     win.NexusTrack?.track?.("InitiateCheckout", {
-      content_name: "MassoPro – +150 Massageabläufe",
-      value: COMERCIAL.priceEur,
-      currency: "EUR",
-    });
-    win.fbq?.("track", "InitiateCheckout", {
       content_name: "MassoPro – +150 Massageabläufe",
       value: COMERCIAL.priceEur,
       currency: "EUR",
